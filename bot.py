@@ -1,6 +1,6 @@
 from threading import Thread
 from resumo_operacional import iniciar_resumo_operacional
-from andina_new_flow import iniciar_alerta_andina
+from new_flow import iniciar_new_flow
 from alerta_zeca import iniciar_alerta_zeca
 from alerta_agendamentos import iniciar_alerta
 import telebot
@@ -522,7 +522,7 @@ def enviar_foto_grupo(mensagem):
             mensagem,
             f"❌ Erro ao enviar foto:\n{str(e)}"
         )
-    
+
 
 @bot.message_handler(commands=["enviar_audio"])
 def enviar_audio_grupo(mensagem):
@@ -670,7 +670,7 @@ Thread(
 ).start()
 
 Thread(
-    target=iniciar_alerta_andina,
+    target=iniciar_new_flow,
     daemon=True
 ).start()
 
